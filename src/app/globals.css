@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* KeyRush x Sakuga VFX Dual-Theme Design Tokens                              */
+/* Default: Dark Sakuga ("Midnight Ink")                                      */
+/* Alternate: Light Manga Sakuga ("Neo-Paper")                                */
+/* -------------------------------------------------------------------------- */
+:root,
+html[data-theme="dark"] {
+  --kr-bg: #12131c;
+  --kr-surface: #181a28;
+  --kr-surface-2: #22253a;
+  --kr-border-subtle: #2f3352;
+  --kr-caret: #facc15;
+  --kr-error: #fb7185;
+  --kr-success: #4ade80;
+  --kr-warning: #fbbf24;
+
+  /* Sakuga VFX core custom properties (consumed inside Shadow DOM too!) */
+  --sk-card: #1c1e2e;
+  --sk-ink: #eef0ff;
+  --sk-dim: #9ba0c4;
+  --sk-soft: #2e2c5c;
+  --sk-pri: #8f8df7;
+  --sk-acc: #ff5fa8;
+  --sk-track: #34385c;
+  --sk-bw: 3px;
+  --sk-r: 14px;
+  --sk-sh: 5px 6px 0 var(--sk-soft);
+
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --kr-bg: #faf9ff;
+  --kr-surface: #f2f0ff;
+  --kr-surface-2: #e7e4fb;
+  --kr-border-subtle: #cfc9f2;
+  --kr-caret: #ff5fa8;
+  --kr-error: #dc2626;
+  --kr-success: #15803d;
+  --kr-warning: #b45309;
+
+  /* Original Sakuga Light Manga palette */
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #5d5885;
+  --sk-soft: #b8b3ff;
+  --sk-pri: #6f6cf0;
+  --sk-acc: #e11d74;
+  --sk-track: #c9cbe0;
+  --sk-bw: 3px;
+  --sk-r: 14px;
+  --sk-sh: 5px 6px 0 var(--sk-soft);
+
+  color-scheme: light;
+}
+
+/* Reduced VFX mode hides the full-viewport canvas burst overlay cleanly */
+html[data-vfx="reduced"] canvas.sakuga-fx {
+  display: none !important;
+}
+
+/* Instant SSR-safe Arunika logo swap matching active theme */
+html[data-theme="dark"] .kr-logo-light,
+:root:not([data-theme="light"]) .kr-logo-light {
+  display: none;
+}
+
+html[data-theme="light"] .kr-logo-dark {
+  display: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--kr-bg);
+  color: var(--sk-ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-typing {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.font-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Cel-shaded KeyRush panel matching Sakuga VFX stroke & hard-offset shadow */
+.kr-card {
+  background-color: var(--sk-card);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  box-shadow: var(--sk-sh);
+  overflow: visible;
+}
+
+.kr-card-flat {
+  background-color: var(--sk-card);
+  border: 2px solid var(--kr-border-subtle);
+  border-radius: var(--sk-r);
+  overflow: visible;
+}
+
+.kr-btn-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--sk-ink);
+  border-radius: 10px;
+  background-color: var(--sk-card);
+  color: var(--sk-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+.kr-btn-inline:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: var(--kr-surface-2);
+}
+
+.kr-btn-inline:focus-visible {
+  outline: 3px solid var(--sk-acc);
+  outline-offset: 2px;
+}
+
+.kr-btn-inline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kr-btn-accent {
+  background-color: var(--sk-pri);
+  color: #ffffff;
+  border-color: var(--sk-ink);
+  box-shadow: 3px 4px 0 var(--sk-soft);
+}
+
+.kr-btn-accent:hover:not(:disabled) {
+  background-color: var(--sk-acc);
+}
+
+/* Caret blink only while idle before first keystroke */
+@keyframes krCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.kr-caret-idle {
+  animation: krCaretBlink 1.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-caret-idle {
+    animation: none;
+  }
+}
